@@ -1284,7 +1284,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: var(--paper-2);
+    background: var(--knob-bg);
     box-shadow: var(--shadow);
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }

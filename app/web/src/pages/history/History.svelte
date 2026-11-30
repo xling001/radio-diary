@@ -647,7 +647,7 @@
     line-height: 1.3;
   }
   .stat-entry.is-pending .stat-entry-val {
-    color: var(--crayon-coral-ink);
+    color: var(--accent-ink);
   }
   .stat-entry.is-done .stat-entry-val {
     color: var(--crayon-mint-ink);
@@ -681,10 +681,10 @@
     box-shadow: inset 0 1px 0 var(--sheet-highlight), var(--shadow);
   }
   .empty-self-entry.is-pending {
-    background: linear-gradient(160deg, var(--paper-card) 0%, var(--accent-soft) 100%);
+    background: var(--accent-soft);
     color: var(--accent-ink);
-    border-color: var(--border-soft);
-    border-top: 2px solid var(--accent);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
   }
   .empty-self-entry.is-done {
     background: var(--crayon-mint-soft);

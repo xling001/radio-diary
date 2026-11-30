@@ -451,7 +451,7 @@ body.rec-on .nav {
   height: 20px;
   left: 2px;
   top: 2px;
-  background: #FFFFFF;
+  background: var(--knob-bg);
   border-radius: 50%;
   box-shadow: var(--shadow);
   transition: transform 0.2s ease;
@@ -479,8 +479,9 @@ body.rec-on .nav {
   left: 50%;
   bottom: calc(var(--nav-h) + 24px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%) translateY(12px);
-  background: var(--ink-1);
-  color: var(--paper-2);
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  border: 1px solid var(--toast-border);
   padding: 9px 18px;
   border-radius: 999px;
   font-size: var(--fs-13);

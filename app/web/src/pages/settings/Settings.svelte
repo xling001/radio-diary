@@ -8,7 +8,7 @@
   import { confirmDlg } from '../../ui/dialog.js';
 
   const DUR_STEPS = [60, 120, 180, 300];
-  const APP_VERSION = '2.2.0';
+  const APP_VERSION = '2.2.1';
   const VIEW_NAMES = {
     record: '练习',
     analysis: '分析',
@@ -226,10 +226,7 @@
           onclick={() => pickPalette(p)}
         >
           <span class="swatch-dot sw-{p.id}" aria-hidden="true"></span>
-          <span class="palette-meta">
-            <strong class="palette-name">{p.name}</strong>
-            <span class="palette-desc">{p.desc}</span>
-          </span>
+          <strong class="palette-name">{p.name}</strong>
         </button>
       {/each}
     </div>
@@ -423,7 +420,7 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--paper-2);
+    background: var(--knob-bg);
     box-shadow: var(--shadow);
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
@@ -466,7 +463,7 @@
     border: 1px solid var(--border-soft);
     background: var(--paper-3);
     border-radius: var(--radius-sm);
-    padding: 8px 10px;
+    padding: 10px 12px;
     cursor: pointer;
     text-align: left;
     transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, transform 0.14s ease;
@@ -502,24 +499,14 @@
     background: var(--sw-sakura-fg);
     box-shadow: inset 0 0 0 3px var(--sw-sakura-bg), var(--shadow);
   }
-  .palette-meta {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
   .palette-name {
-    font-size: var(--fs-12);
+    font-size: var(--fs-13);
     font-weight: 700;
     color: var(--ink-1);
     line-height: 1.3;
   }
   .palette-chip.active .palette-name {
     color: var(--accent-ink);
-  }
-  .palette-desc {
-    font-size: var(--fs-10);
-    color: var(--ink-3);
-    line-height: 1.3;
   }
 
   .mini-check-btn {

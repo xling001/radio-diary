@@ -265,58 +265,71 @@ class AudioSessionState {
       }
     }, 100);
 
-    mic.start((f) => {
-      this.liveFrames.push(f);
-      if (this.liveFrames.length > 4800) this.liveFrames.shift();
-      this.liveDb = Number.isFinite(f.db) ? f.db : -60;
-      const now = performance.now();
+    try {
+      mic.start((f) => {
+        this.liveFrames.push(f);
+        if (this.liveFrames.length > 4800) this.liveFrames.shift();
+        this.liveDb = Number.isFinite(f.db) ? f.db : -60;
+        const now = performance.now();
 
-      if (f.hz) {
-        this.liveHz = Math.round(f.hz);
-        this.liveNote = pitchName(f.hz);
-        this.#lastPitchAt = now;
-      } else if (this.#lastPitchAt > 0 && now - this.#lastPitchAt > 1600) {
-        this.liveHz = null;
-        this.liveNote = '等候发声';
-        this.#lastPitchAt = 0;
-      }
+        if (f.hz) {
+          this.liveHz = Math.round(f.hz);
+          this.liveNote = pitchName(f.hz);
+          this.#lastPitchAt = now;
+        } else if (this.#lastPitchAt > 0 && now - this.#lastPitchAt > 1600) {
+          this.liveHz = null;
+          this.liveNote = '等候发声';
+          this.#lastPitchAt = 0;
+        }
 
-      // 仅在清晰有声帧采集轻重与音色，避免清辅音/换气声引发剧烈跳变
-      const clearVoiced = f.hz != null && (f.clarity ?? 0) >= 0.65;
-      if (clearVoiced) {
-        this.#lastVoicedAt = now;
-        if (f.h1h2Db != null) {
-          this.#h1h2Win.push(f.h1h2Db);
-          if (this.#h1h2Win.length > 5) this.#h1h2Win.shift();
-          const med = medianOf(this.#h1h2Win);
-          this.#emaH1H2 = this.#emaH1H2 == null ? med : this.#emaH1H2 * 0.72 + med * 0.28;
-        }
-        if (f.balance != null) {
-          this.#balWin.push(f.balance);
-          if (this.#balWin.length > 5) this.#balWin.shift();
-          const med = medianOf(this.#balWin);
-          this.#emaBal = this.#emaBal == null ? med : this.#emaBal * 0.72 + med * 0.28;
-        }
-        // 首帧立即显示，随后按 ~220ms 节流刷新显示并叠加阈值迟滞
-        if (this.#lastUiPublishAt === 0 || now - this.#lastUiPublishAt >= 220) {
-          this.#lastUiPublishAt = now;
-          if (this.#emaH1H2 != null) {
-            const v = parseFloat(this.#emaH1H2.toFixed(1));
-            this.liveH1H2 = v;
-            this.liveH1H2Band = stepH1H2Band(v, this.liveH1H2Band);
+        // 仅在清晰有声帧采集轻重与音色，避免清辅音/换气声引发剧烈跳变
+        const clearVoiced = f.hz != null && (f.clarity ?? 0) >= 0.65;
+        if (clearVoiced) {
+          this.#lastVoicedAt = now;
+          if (f.h1h2Db != null) {
+            this.#h1h2Win.push(f.h1h2Db);
+            if (this.#h1h2Win.length > 5) this.#h1h2Win.shift();
+            const med = medianOf(this.#h1h2Win);
+            this.#emaH1H2 = this.#emaH1H2 == null ? med : this.#emaH1H2 * 0.72 + med * 0.28;
           }
-          if (this.#emaBal != null) {
-            const b = parseFloat(this.#emaBal.toFixed(1));
-            this.liveBalance = b;
-            this.liveBalanceBand = stepBalanceBand(b, this.liveBalanceBand);
+          if (f.balance != null) {
+            this.#balWin.push(f.balance);
+            if (this.#balWin.length > 5) this.#balWin.shift();
+            const med = medianOf(this.#balWin);
+            this.#emaBal = this.#emaBal == null ? med : this.#emaBal * 0.72 + med * 0.28;
           }
+          // 首帧立即显示，随后按 ~220ms 节流刷新显示并叠加阈值迟滞
+          if (this.#lastUiPublishAt === 0 || now - this.#lastUiPublishAt >= 220) {
+            this.#lastUiPublishAt = now;
+            if (this.#emaH1H2 != null) {
+              const v = parseFloat(this.#emaH1H2.toFixed(1));
+              this.liveH1H2 = v;
+              this.liveH1H2Band = stepH1H2Band(v, this.liveH1H2Band);
+            }
+            if (this.#emaBal != null) {
+              const b = parseFloat(this.#emaBal.toFixed(1));
+              this.liveBalance = b;
+              this.liveBalanceBand = stepBalanceBand(b, this.liveBalanceBand);
+            }
+          }
+        } else if (this.#lastVoicedAt > 0 && now - this.#lastVoicedAt > 1600) {
+          this.#resetLiveSmoothing();
         }
-      } else if (this.#lastVoicedAt > 0 && now - this.#lastVoicedAt > 1600) {
-        this.#resetLiveSmoothing();
-      }
 
-      this.#onFramePaint?.(this.liveFrames);
-    });
+        this.#onFramePaint?.(this.liveFrames);
+      });
+    } catch (err) {
+      if (this.#tickTimer) {
+        clearInterval(this.#tickTimer);
+        this.#tickTimer = null;
+      }
+      this.recording = false;
+      this.#mic = null;
+      releaseScreenWake('record');
+      if (typeof document !== 'undefined') document.body.classList.remove('rec-on');
+      try { await mic.close(); } catch {}
+      await alertDlg('无法开启录音', String(err?.message || err));
+    }
   }
 
   async stopRecording() {
