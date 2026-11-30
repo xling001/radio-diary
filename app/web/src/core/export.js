@@ -441,7 +441,7 @@ ${blocks}
 
 export async function exportDiaryBackupJson({ selfChecks = [], takes = [] } = {}) {
   const dateStr = formatFileStamp(Date.now());
-  const fileName = `电波日记_${dateStr}_手账备份.json`;
+  const fileName = `电波日记_${dateStr}_手帐备份.json`;
   const payload = {
     schema: 'radiodiary-backup-v1',
     exportedAt: new Date().toISOString(),

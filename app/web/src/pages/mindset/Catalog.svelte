@@ -68,11 +68,6 @@
         </div>
         <h3 class="guide-title">{ch.title}</h3>
         <p class="guide-summary">{ch.summary}</p>
-        <ul class="guide-bullets">
-          {#each ch.bullets as b}
-            <li>{b}</li>
-          {/each}
-        </ul>
       </button>
     {/each}
   </div>
@@ -99,10 +94,10 @@
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding: 2px 18px 2px 0;
+    padding: 2px 28px 2px 0;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 20px), transparent 100%);
-    mask-image: linear-gradient(to right, black 0, black calc(100% - 20px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, black 0, black calc(100% - 32px), transparent 100%);
   }
   .group-bar::-webkit-scrollbar {
     display: none;
@@ -187,21 +182,8 @@
   }
 
   .guide-summary {
-    margin: 0 0 10px;
-    font-size: var(--fs-13);
-    color: var(--ink-2);
-    line-height: 1.5;
-  }
-
-  .guide-bullets {
     margin: 0;
-    padding: 10px 12px 10px 26px;
-    background: var(--paper-3);
-    border-radius: var(--radius-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: var(--fs-12);
+    font-size: var(--fs-13);
     color: var(--ink-2);
     line-height: 1.5;
   }

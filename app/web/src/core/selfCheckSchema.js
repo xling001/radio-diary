@@ -62,7 +62,7 @@ export const SELF_CHECK_QUESTIONS = [
   {
     key: 'selfFit',
     title: '5. 声音自我接纳度',
-    prompt: '隔天回听手账里的录音，这声音像你喜欢且接纳的自己吗？',
+    prompt: '隔天回听手帐里的录音，这声音像你喜欢且接纳的自己吗？',
     options: [
       '很喜欢，越来越贴近自己',
       '还在慢慢熟悉磨合',

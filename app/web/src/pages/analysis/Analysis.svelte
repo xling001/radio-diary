@@ -281,7 +281,7 @@
     const updated = { ...take, fav: !take.fav };
     await TakeStore.put(updated);
     take = updated;
-    showMsg(updated.fav ? '已加入手账精选' : '已取消收藏');
+    showMsg(updated.fav ? '已加入手帐精选' : '已取消收藏');
   }
 
   async function copyAiText(mode) {
@@ -301,7 +301,7 @@
     if (!take) return;
     const res = await exportTakeMarkdown(take, { format: 'consultation' });
     if (res?.path) showMsg(`已保存至 ${res.path}`);
-    else if (!res?.cancelled) showMsg('已生成并导出 Markdown 分析手账');
+    else if (!res?.cancelled) showMsg('已生成并导出 Markdown 分析手帐');
   }
 
   async function handleExportWav() {
@@ -756,7 +756,7 @@
 
     {#if take.restoredSummary && !audioUrl}
       <div class="gentle-warn" role="status">
-        这是一条从手账备份恢复的文字与统计记录，未包含原始录音音频，数值与图表仍可正常回看。
+        这是一条从手帐备份恢复的文字与统计记录，未包含原始录音音频，数值与图表仍可正常回看。
       </div>
     {/if}
 

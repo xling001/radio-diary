@@ -40,7 +40,7 @@ const GREETINGS = [
   ['(っ´ω`)ﾉ', '不用急着一次到位，今天比昨天松一点就好'],
   ['(●´ω`●)', '肩膀和下巴有没有悄悄紧着？先垂下来呀'],
   ['(๑•̀ㅂ•́)و✧', '就算今天只练了三十秒，也值得给自己鼓掌！'],
-  ['(つд⊂)', '觉得有点累就先合上手账，去喝杯温热的吧'],
+  ['(つд⊂)', '觉得有点累就先合上手帐，去喝杯温热的吧'],
   ['(✿◠‿◠)', '声音和春天一样都在慢慢长，不用催它呀～'],
   ['(｡ì _ í｡)', '前五分钟有点散很正常，先找回轻松感再说'],
   ['(´,,•ω•,,)♡', '记住你不是在考级，是在温柔陪伴自己的声音'],
@@ -50,13 +50,13 @@ const GREETINGS = [
   ['(♡˙︶˙♡)', '别去和别人比较啦，最适合你的声线才最珍贵'],
   ['(￣▽￣)~*', '记得按时吃饭早点睡觉，休息够了声音才稳呀'],
   ['(ง •̀_•́)ง', '小步慢跑最持久，加油，你已经做得很棒啦！'],
-  ['( *˘ ³˘)♡', '点这里可以换一句，今天也要好好照顾自己呀～'],
+  ['( *˘ ³˘)♡', '点这里换一句，今天也要好好照顾自己～'],
 ];
 
 const VIEW_TITLES = {
-  record:   ['练习', '自由说 · 读素材 · 做测试'],
+  record:   ['练习', ''],
   analysis: ['分析', '音高 · 音色 · 共振指标'],
-  history:  ['手账', '练习记录 · 趋势 · 对比导出'],
+  history:  ['手帐', '练习记录 · 趋势 · 对比导出'],
   mindset:  ['指南', '发声动作与练习思路'],
   library:  ['素材库', '分类 · 标签 · 自定义导入'],
   settings: ['设置', '偏好 · 外观 · 本地数据'],
@@ -116,10 +116,10 @@ export function applyTheme(theme, persist = true) {
 
 let greetingIdx = Math.floor(Math.random() * GREETINGS.length);
 
-function renderGreeting(view, sub = null) {
+function renderGreeting(view) {
   const bar = $('page-greeting');
   if (!bar) return;
-  const show = (view === 'record' || view === 'mindset') && !sub;
+  const show = view === 'record';
   bar.hidden = !show;
   if (!show) return;
   const [kaomoji, text] = GREETINGS[greetingIdx % GREETINGS.length];
@@ -138,7 +138,10 @@ function syncViewChrome(view, sub = null) {
   const tEl = $('page-title');
   const sEl = $('page-sub');
   if (tEl) tEl.textContent = title;
-  if (sEl) sEl.textContent = subTitle;
+  if (sEl) {
+    sEl.textContent = subTitle;
+    sEl.hidden = !subTitle;
+  }
 
   document.querySelectorAll('.view[data-view]').forEach((sec) => {
     sec.classList.toggle('active', sec.dataset.view === view);

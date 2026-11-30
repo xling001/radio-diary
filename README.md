@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/social-preview.png" alt="电波日记 MtF 版 · 面向跨性别女性的纯本地嗓音练习手账" width="100%" />
+  <img src="./assets/social-preview.png" alt="电波日记 MtF 版 · 面向跨性别女性的纯本地嗓音练习手帐" width="100%" />
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey.svg" alt="License: MIT" /></a>
-  <a href="https://github.com/xling001/radio-diary/releases/tag/v2.1.6"><img src="https://img.shields.io/badge/Release-v2.1.6-5BCEFA.svg" alt="Release v2.1.6" /></a>
+  <a href="https://github.com/xling001/radio-diary/releases/tag/v2.1.7"><img src="https://img.shields.io/badge/Release-v2.1.7-5BCEFA.svg" alt="Release v2.1.7" /></a>
   <a href="https://xling001.github.io/radio-diary/"><img src="https://img.shields.io/badge/Web%20PWA-iOS%20%26%20Desktop-7BC2BC.svg" alt="Web PWA Online" /></a>
   <img src="https://img.shields.io/badge/Focus-MtF%20%2F%20Transfemme-F5A9B8.svg" alt="MtF Focused" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-7BB4D8.svg" alt="100% Offline" />
@@ -14,11 +14,11 @@
 
 # 电波日记 MtF 版 (Radio Diary · MtF Edition)
 
-> **面向跨性别女性（MtF）的纯本地嗓音练习手账 · v2.1.6**  
-> 零联网上传 · 去病理化表达 · 离线声学反馈 + 练习手账 + 外部 AI 导出联动  
+> **面向跨性别女性（MtF）的纯本地嗓音练习手帐 · v2.1.7**  
+> 零联网上传 · 去病理化表达 · 离线声学反馈 + 练习手帐 + 外部 AI 导出联动  
 >
 > 🌐 **在线网页版（iOS Safari / 桌面端免安装即用）**：👉 **[https://xling001.github.io/radio-diary/](https://xling001.github.io/radio-diary/)**（同样纯本地浏览器计算，iOS Safari 可「添加到主屏幕」作为桌面 App 使用）  
-> 🆕 **v2.1.6 最新更新**：新增分析页记录原地改名（自由说/清唱可自定义《歌名》）、读素材无注释「瀑布流」连读与两档平滑自动滚动、单次最长录音放宽至 5 分钟，以及录音/回放/滚动时按场景精准保持屏幕常亮（完整记录见 [CHANGELOG.md](CHANGELOG.md)）。
+> 🆕 **v2.1.7 最新更新**：精简界面层级与瀑布流矢量图标、为悬浮底栏增加防漏字遮罩、素材库长标题完整换行展示，并统一全站「手帐」用字与按钮文案（完整记录见 [CHANGELOG.md](CHANGELOG.md)）。
 
 ---
 
@@ -59,8 +59,8 @@
       <sub><b>体感印章 · 主观状态备忘</b><br />舒适感优先 · 与数据对照复盘</sub>
     </td>
     <td align="center" width="33%">
-      <img src="./assets/screenshots/05-history-journal.jpg" width="220" alt="手账页 · 12周练习脚印与自评" /><br />
-      <sub><b>手账 · 12 周脚印与按天归档</b><br />每周自评入口 · 批量对比导出</sub>
+      <img src="./assets/screenshots/05-history-journal.jpg" width="220" alt="手帐页 · 12周练习脚印与自评" /><br />
+      <sub><b>手帐 · 12 周脚印与按天归档</b><br />每周自评入口 · 批量对比导出</sub>
     </td>
     <td align="center" width="33%">
       <img src="./assets/screenshots/06-library-sets.jpg" width="220" alt="素材库 · 8大分类与自定义导入" /><br />
@@ -77,7 +77,7 @@
 - **自由说**：自然聊天、唱歌或朗读任意文本，支持自定义记录标题（如《歌名》）与最长 5 分钟录制，实时观察音高曲线、专属安全托底线（可在 150–165 Hz 间调节）与发声轻重/明暗提示。
 - **读素材**：搭配内置分场景练习句库与自定义素材，支持逐句跟练与无注释瀑布流连读双模式（含两档柔和自动滚动）。
 - **做测试**：针对持续元音（如 `/i/`、`/u/`）与清擦音 `/s/` 的基准测量，观察前腔共鸣间距 $\Delta F$ 与发音状态。
-- **自由照镜模式**：关闭「记入手帐」开关即可随时只看曲线与即时反馈，不占手账空间。
+- **自由照镜模式**：关闭「记入手帐」开关即可随时只看曲线与即时反馈，不占手帐空间。
 - **本地音频导入**：支持导入手机或电脑中的常见录音文件，复用同一套离线声学分析流水线生成报告。
 
 ### 2. 纯本地离线声学引擎 (`ALGO_VERSION 0.5.0` / `KB_VERSION 1.3.0`)
@@ -89,13 +89,13 @@
 
 ### 3. 零联网隐私保护与外部 AI 导出衔接
 - **音频不出设备**：所有信号处理、IndexedDB / LocalStorage 持久化均在本地完成，**零云端 API、零埋点**。
-- **水彩手账与外部 AI 联动**：每次练习可盖下心情与体感印鉴、回看长线趋势，并一键导出结构化 Markdown / JSON 报告交由你信任的外部 AI 进行复盘。
+- **水彩手帐与外部 AI 联动**：每次练习可盖下心情与体感印鉴、回看长线趋势，并一键导出结构化 Markdown / JSON 报告交由你信任的外部 AI 进行复盘。
 
 ---
 
 ## 📦 下载与使用
 
-- **Android 用户（推荐国内分流）**：可直接在 **[蓝奏云高速分流网盘](https://wwbhg.lanzouv.com/b0o0ji4bc)**（提取密码：`1cvt`）免登录极速下载安装包；亦可在 **[GitHub Releases (v2.1.6)](https://github.com/xling001/radio-diary/releases)** 页面下载（包名保留 `com.transvoice.voice`，支持从旧版「清籁手帐」平滑覆盖升级并保留本地数据）。
+- **Android 用户（推荐国内分流）**：可直接在 **[蓝奏云高速分流网盘](https://wwbhg.lanzouv.com/b0o0ji4bc)**（提取密码：`1cvt`）免登录极速下载安装包；亦可在 **[GitHub Releases (v2.1.7)](https://github.com/xling001/radio-diary/releases)** 页面下载（包名保留 `com.transvoice.voice`，支持从旧版「清籁手帐」平滑覆盖升级并保留本地数据）。
 - **iOS / 桌面端与试用体验**：无需安装，直接用 Safari / Chrome / Edge 打开在线网页版 👉 **[https://xling001.github.io/radio-diary/](https://xling001.github.io/radio-diary/)**，所有录音和计算同样只在本地浏览器运行；iOS 用户点浏览器底部分享键「添加到主屏幕」即可获得接近原生离线应用的体验。
 - **自编译开发者**：参见下方目录与本地构建步骤。
 
@@ -121,9 +121,9 @@ radio-diary/
 │   │       ├── core/            # 算法只读门面、分类与报告导出 (index.js, catalog.js, export.js)
 │   │       ├── dsp/             # 纯算法模块 (pitch, formants, spectralVoice, sibilance, tone, voiceQuality, cpp, fft)
 │   │       ├── metrics/         # 声学常模 (kbNorms.js)、门控汇总与分段统计
-│   │       ├── pages/           # 练习、分析、手账、素材库、指南、设置页面
+│   │       ├── pages/           # 练习、分析、手帐、素材库、指南、设置页面
 │   │       ├── state/ & store/  # Svelte 5 状态与本地持久化存储
-│   │       ├── style/           # 设计 Token 与水彩手账主题样式
+│   │       ├── style/           # 设计 Token 与水彩手帐主题样式
 │   │       └── ui/              # 基础 UI 组件与弹窗
 │   └── scripts/                 # 自动化校验、合成音单测与 Android APK 构建脚本
 ├── CHANGELOG.md
@@ -172,7 +172,7 @@ node .\app\scripts\test-audit-round.mjs
 ```powershell
 # 自动触发 Vite build，并通过 aapt2 + javac + d8 + zipalign + apksigner 打包
 .\app\scripts\build-apk.ps1
-# 输出位于：app\build\radio-diary-v2.1.6.apk
+# 输出位于：app\build\radio-diary-v2.1.7.apk
 ```
 
 ---
@@ -188,7 +188,7 @@ node .\app\scripts\test-audit-round.mjs
 - **《嗓音解剖》(Anatomy of the Voice)** (Theodore Dimon) — 喉部软骨与肌群解剖学参考
 
 ### 研发与致谢
-- **设计与研发**：**溪泠 ([@xling001](https://github.com/xling001))**，协同 Google Antigravity 完成全栈架构、DSP 算法工程化与手账交互打磨。
+- **设计与研发**：**溪泠 ([@xling001](https://github.com/xling001))**，协同 Google Antigravity 完成全栈架构、DSP 算法工程化与手帐交互打磨。
 - **声学顾问与评审**：感谢 **DSH 老师** 在算法演进过程中提供的严谨声学审计与临床常模建议。
 
 ---

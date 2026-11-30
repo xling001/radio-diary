@@ -8,11 +8,11 @@
   import { confirmDlg } from '../../ui/dialog.js';
 
   const DUR_STEPS = [60, 120, 180, 300];
-  const APP_VERSION = '2.1.6';
+  const APP_VERSION = '2.1.7';
   const VIEW_NAMES = {
     record: '练习',
     analysis: '分析',
-    history: '手账',
+    history: '手帐',
     mindset: '指南',
     library: '素材库',
   };
@@ -115,7 +115,7 @@
 
   async function handleClearHistory() {
     const ok = await confirmDlg(
-      '清空全部录音与手账曲线？',
+      '清空全部录音与手帐曲线？',
       '所有保存在本机的练习音频和曲线记录都会被清掉，且无法找回（你在「每周主观自评」里写下的文字与周记会安全保留）。确定吗？',
       '清空录音',
       '先留着',
@@ -288,7 +288,7 @@
     {/if}
   </section>
 
-  <!-- 本机手账数据 -->
+  <!-- 本机手帐数据 -->
   <section class="summary-sheet set-card">
     <h2 class="summary-sheet-title">本地数据</h2>
     <div class="set-row">

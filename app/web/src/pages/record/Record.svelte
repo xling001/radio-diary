@@ -465,11 +465,22 @@
           <div class="flow-controls">
             <button
               type="button"
-              class="mini-nav-btn flow-play-btn {autoScrolling ? 'is-running' : ''}"
+              class="mini-nav-btn flow-icon-btn flow-play-btn {autoScrolling ? 'is-running' : ''}"
               aria-pressed={autoScrolling}
               onclick={toggleAutoScroll}
             >
-              {autoScrolling ? '⏸ 暂停滚动' : '▶ 自动滚动'}
+              {#if autoScrolling}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                  <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                </svg>
+                <span>暂停滚动</span>
+              {:else}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span>自动滚动</span>
+              {/if}
             </button>
             <div class="flow-speed-seg" role="group" aria-label="自动滚动速度">
               <button
@@ -491,11 +502,15 @@
             </div>
             <button
               type="button"
-              class="mini-nav-btn"
+              class="mini-nav-btn flow-icon-btn"
               onclick={resetFlowToTop}
               disabled={!flowScrolled && !autoScrolling}
             >
-              ↺ 回顶
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>回顶</span>
             </button>
           </div>
         {/if}
@@ -522,20 +537,18 @@
         </div>
         <div class="checkup-prompt-box">
           <div class="prompt-line">{activeCheckup.prompt}</div>
-          <div class="checkup-cue">{activeCheckup.vowelHint}</div>
         </div>
-        <div class="checkup-steps">
-          <div class="step-pill {audioSession.recording ? 'step-active' : ''}">
-            <span class="step-dot" aria-hidden="true"></span>
-            <span>{activeCheckup.focus}</span>
-          </div>
-          {#if activeCheckup.detailTip}
-            <details class="checkup-detail-tip">
-              <summary>？ 怎么测更准</summary>
+        {#if activeCheckup.focus || activeCheckup.detailTip}
+          <details class="checkup-detail-tip">
+            <summary>？ 测量要点与怎么测更准</summary>
+            {#if activeCheckup.focus}
+              <p class="checkup-focus-p">{activeCheckup.focus}</p>
+            {/if}
+            {#if activeCheckup.detailTip}
               <p>{activeCheckup.detailTip}</p>
-            </details>
-          {/if}
-        </div>
+            {/if}
+          </details>
+        {/if}
       </div>
     {:else}
       <div class="free-box">
@@ -677,7 +690,7 @@
         {#if audioSession.recording}
           点击结束 · {formatTimer(audioSession.elapsedSec)} / {settings.maxRecSecs}s
         {:else if audioSession.analyzing}
-          正在整理手账…
+          正在整理手帐…
         {:else}
           点击开始录音
         {/if}
@@ -842,7 +855,8 @@
     border: 1px solid var(--hairline);
   }
   .prompt-box-flow {
-    padding: 10px 12px 10px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
   }
   .prompt-tip {
     font-size: var(--fs-11);
@@ -937,6 +951,11 @@
     border-radius: 999px;
     cursor: pointer;
   }
+  .flow-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
   .prompt-idx {
     font-size: var(--fs-12);
     color: var(--ink-3);
@@ -945,19 +964,23 @@
     position: relative;
   }
   .flow-viewport {
-    height: 204px;
+    height: 144px;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    padding: 14px 4px 28px;
+    scrollbar-width: none;
+    padding: 8px 4px 18px;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
   }
+  .flow-viewport::-webkit-scrollbar {
+    display: none;
+  }
   .flow-para {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     font-size: var(--fs-16);
     font-weight: 500;
-    line-height: 1.88;
+    line-height: 1.78;
     letter-spacing: 0.02em;
     color: var(--ink-1);
   }
@@ -1050,40 +1073,9 @@
     margin-bottom: 8px;
     border: 1px solid var(--hairline);
   }
-  .checkup-cue {
-    margin-top: 4px;
-    font-size: var(--fs-12);
-    color: var(--ink-3);
-    line-height: 1.45;
-  }
-  .checkup-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .step-pill {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 11px;
-    border-radius: var(--radius-sm);
-    background: var(--paper-3);
-    color: var(--ink-2);
-    font-size: var(--fs-12);
-    border: 1px solid var(--hairline);
-  }
-  .step-pill.step-active {
-    background: var(--crayon-mint-soft);
-    color: var(--crayon-mint-ink);
-    border-color: var(--crayon-mint);
+  .checkup-focus-p {
     font-weight: 600;
-  }
-  .step-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--crayon-mint);
-    flex-shrink: 0;
+    color: var(--crayon-mint-ink);
   }
 
   .free-box {
@@ -1098,8 +1090,8 @@
 
   .live-canvas-wrap {
     width: 100%;
-    height: 138px;
-    margin-bottom: 10px;
+    height: 116px;
+    margin-bottom: 8px;
   }
   .live-canvas {
     width: 100%;
@@ -1115,7 +1107,7 @@
   .live-tile {
     background: var(--paper-3);
     border-radius: var(--radius-sm);
-    padding: 10px 8px;
+    padding: 8px 8px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;

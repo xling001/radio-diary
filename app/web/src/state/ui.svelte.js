@@ -144,7 +144,7 @@ class UIState {
       return true;
     }
 
-    // 3. 心法教程 / 手账二级页：若处于二级子路由，退回主目录
+    // 3. 心法教程 / 手帐二级页：若处于二级子路由，退回主目录
     if ((this.currentView === 'mindset' || this.currentView === 'history') && this.subRoute) {
       this.navigate(this.currentView);
       return true;

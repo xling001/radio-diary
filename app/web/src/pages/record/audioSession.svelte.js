@@ -370,9 +370,9 @@ class AudioSessionState {
           medianF0: null,
           h1h2: null,
           deltaF: null,
-          summary: '有效发声不足 0.3 秒，未写入手账；贴近麦克风放松再试一次吧～',
+          summary: '有效发声不足 0.3 秒，未写入手帐；贴近麦克风放松再试一次吧～',
         };
-        showMsg('有效发声不足 0.3 秒，未写入手账', 2800);
+        showMsg('有效发声不足 0.3 秒，未写入手帐', 2800);
         return;
       }
 
@@ -388,8 +388,8 @@ class AudioSessionState {
           h1h2: h12 ?? null,
           deltaF: out?.stats?.deltaF ?? null,
           summary: hasValidCheckS
-            ? `清擦音照镜完成${sibStr}（未写入手账）`
-            : `自由照镜完成：音高 ${f0}${wStr}（未写入手账）`,
+            ? `清擦音照镜完成${sibStr}（未写入手帐）`
+            : `自由照镜完成：音高 ${f0}${wStr}（未写入手帐）`,
         };
         showMsg(this.mirrorResult.summary, 3200);
         return;

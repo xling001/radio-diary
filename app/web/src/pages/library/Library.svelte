@@ -183,7 +183,7 @@
   async function handleDeleteSet(s) {
     const ok = await confirmDlg(
       `删掉「${s.name}」？`,
-      '删掉后无法恢复，但之前录过的手账记录会保留。',
+      '删掉后无法恢复，但之前录过的手帐记录会保留。',
       '删掉',
       '再留着',
       true
@@ -570,14 +570,14 @@
   }
   .set-card-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 6px;
   }
   .set-card-titles {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 6px;
     min-width: 0;
   }
@@ -589,20 +589,24 @@
     background: var(--crayon-amber-soft);
     color: var(--crayon-amber-ink);
     flex-shrink: 0;
+    margin-top: 2px;
   }
   .set-name {
     margin: 0;
     font-size: var(--fs-15);
     font-weight: 700;
     color: var(--ink-1);
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
   .line-count {
     font-size: var(--fs-11);
     color: var(--ink-3);
     flex-shrink: 0;
+    margin-top: 2px;
   }
 
   .tag-row {

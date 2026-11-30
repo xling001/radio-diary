@@ -214,8 +214,8 @@
     const scPayload = includeSelfCheckInBatch ? selfChecks.slice(0, 4) : [];
     await exportBatchMarkdown(chosen, { selfChecks: scPayload });
     showMsg(scPayload.length
-      ? `已导出 ${chosen.length} 条对比手账（含近 ${scPayload.length} 次自评与周记）`
-      : `已导出 ${chosen.length} 条客观对比手账（不含自评周记）`);
+      ? `已导出 ${chosen.length} 条对比手帐（含近 ${scPayload.length} 次自评与周记）`
+      : `已导出 ${chosen.length} 条客观对比手帐（不含自评周记）`);
     batchMode = false;
     selectedIds = new Set();
   }
@@ -291,11 +291,11 @@
 {:else}
 <div class="hist-page">
   {#if loading && !takes.length}
-    <div class="summary-sheet empty-wrap">正在翻开你的声音手账…</div>
+    <div class="summary-sheet empty-wrap">正在翻开你的声音手帐…</div>
   {:else if !takes.length}
     <div class="summary-sheet">
       <Empty
-        title="手账还是空白的"
+        title="手帐还是空白的"
         desc="开始录第一段声音，每天的点滴变化都会温柔地沉淀在这里。"
         actionText="去练习"
         onaction={() => ui.navigate('record')}
@@ -348,7 +348,7 @@
       </div>
 
       <div class="trend-head">
-        <div class="trend-tabs" role="tablist" aria-label="手账图表视图">
+        <div class="trend-tabs" role="tablist" aria-label="手帐图表视图">
           <button
             type="button"
             role="tab"
@@ -477,7 +477,7 @@
       </div>
     {/if}
 
-    <!-- 第三层：按天折叠的手账列表 -->
+    <!-- 第三层：按天折叠的手帐列表 -->
     <div class="day-groups">
       {#each groupedDays as grp (grp.key)}
         {@const dayAll = isDayAllSelected(grp)}

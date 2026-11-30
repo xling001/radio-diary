@@ -127,7 +127,7 @@
     let takes = [];
     try { takes = await TakeStore.all(); } catch {}
     if (!entries.length && !takes.length) {
-      showMsg('手账里暂时还没有可备份的数据');
+      showMsg('手帐里暂时还没有可备份的数据');
       return;
     }
     const res = await exportDiaryBackupJson({ selfChecks: entries, takes });
@@ -139,7 +139,7 @@
     const file = e.target?.files?.[0];
     if (!file) return;
     if (file.size > 8 * 1024 * 1024) {
-      showMsg('备份文件超过 8 MB，请确认选择了正确的 .json 手账备份');
+      showMsg('备份文件超过 8 MB，请确认选择了正确的 .json 手帐备份');
       if (e.target) e.target.value = '';
       return;
     }
@@ -158,7 +158,7 @@
           ? parsed.takesSummary
           : [];
         if (!Array.isArray(parsed) && !Array.isArray(parsed?.selfChecks) && !Array.isArray(parsed?.takesSummary)) {
-          showMsg('未在文件里找到可用的手账备份数据');
+          showMsg('未在文件里找到可用的手帐备份数据');
           return;
         }
         const scRes = scList.length ? await SelfCheckStore.mergeImported(scList) : { added: 0, total: entries.length };
@@ -185,7 +185,7 @@
   <!-- 顶部返回与备份动作条 -->
   <div class="sc-topbar">
     <button type="button" class="pill-btn" onclick={() => ui.navigate('history')}>
-      ← 返回手账
+      ← 返回手帐
     </button>
     <div class="row-gap-sm">
       <button type="button" class="pill-btn" onclick={handleExportBackup}>
