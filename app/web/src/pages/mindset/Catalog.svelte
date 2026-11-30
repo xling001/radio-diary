@@ -81,13 +81,25 @@
   }
 
   .guide-intro {
+    position: relative;
     font-size: var(--fs-13);
     color: var(--ink-2);
     background: var(--paper-card);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-md);
-    padding: 11px 14px;
+    padding: 11px 14px 11px 17px;
     box-shadow: var(--shadow);
+  }
+  .guide-intro::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--accent);
+    opacity: 0.48;
   }
 
   .group-bar {
@@ -115,9 +127,9 @@
     box-shadow: var(--shadow);
   }
   .group-pill.active {
-    background: var(--crayon-coral-soft);
-    color: var(--crayon-coral-ink);
-    border-color: var(--crayon-coral);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
 
   .guide-list {

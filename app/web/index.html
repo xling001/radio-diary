@@ -18,7 +18,10 @@
         if (t !== 'dark' && t !== 'light') {
           t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
+        var p = localStorage.getItem('tv.palette');
+        if (p !== 'coral' && p !== 'lavender' && p !== 'sage' && p !== 'sakura') p = 'coral';
         document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-palette', p);
       } catch (e) {}
     })();
   </script>
@@ -27,7 +30,14 @@
   <header class="topbar">
     <div class="topbar-row">
       <div class="topbar-title-wrap">
-        <h1 id="page-title">练习</h1>
+        <div class="topbar-title-row">
+          <span class="brand-wave" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h2.8l2.2-6 3.5 12 3.2-9 2.3 5 2-2H22"></path>
+            </svg>
+          </span>
+          <h1 id="page-title">电波日记</h1>
+        </div>
         <div id="page-sub" hidden></div>
       </div>
       <div class="topbar-actions">
@@ -46,11 +56,7 @@
     </div>
 
     <div id="page-greeting" class="greeting-bar" role="button" tabindex="0" aria-label="换一句温和提示">
-      <span class="greeting-emblem" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M3 12h2.5l2-5 3.5 10 3-8 2.5 5 2-2H21"></path>
-        </svg>
-      </span>
+      <span class="greeting-accent-bar" aria-hidden="true"></span>
       <span id="greeting-kaomoji" class="greeting-kaomoji">(｡･ω･｡)ﾉ</span>
       <span id="greeting-text" class="greeting-text">喝口温水，先轻轻叹口气吧～</span>
     </div>

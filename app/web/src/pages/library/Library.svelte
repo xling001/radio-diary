@@ -486,9 +486,9 @@
     cursor: pointer;
   }
   .filter-chip.active {
-    background: var(--crayon-coral);
-    color: var(--rose-on);
-    border-color: var(--crayon-coral);
+    background: var(--accent-fill);
+    color: var(--accent-on);
+    border-color: var(--accent-fill);
     font-weight: 600;
   }
   .chip-del {
@@ -678,9 +678,9 @@
     cursor: pointer;
   }
   .pill-btn.pill-primary {
-    background: var(--crayon-coral);
-    color: var(--rose-on);
-    border-color: var(--crayon-coral);
+    background: var(--accent-fill);
+    color: var(--accent-on);
+    border-color: var(--accent-fill);
   }
   .pill-btn.pill-mint {
     background: var(--crayon-mint);

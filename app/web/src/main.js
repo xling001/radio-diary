@@ -54,12 +54,12 @@ const GREETINGS = [
 ];
 
 const VIEW_TITLES = {
-  record:   ['练习', ''],
-  analysis: ['分析', '音高 · 音色 · 共振指标'],
-  history:  ['手帐', '练习记录 · 趋势 · 对比导出'],
-  mindset:  ['指南', '发声动作与练习思路'],
-  library:  ['素材库', '分类 · 标签 · 自定义导入'],
-  settings: ['设置', '偏好 · 外观 · 本地数据'],
+  record:   ['电波日记', ''],
+  analysis: ['电波日记', ''],
+  history:  ['电波日记', ''],
+  mindset:  ['电波日记', ''],
+  library:  ['素材库', ''],
+  settings: ['设置', ''],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -96,6 +96,42 @@ function syncThemeIcon(theme) {
   if (icon) icon.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
 }
 
+export const PALETTE_LIST = [
+  { id: 'coral',    name: '珊瑚燕麦', desc: '温暖经典' },
+  { id: 'lavender', name: '鸢尾丁香', desc: '轻雾知性' },
+  { id: 'sage',     name: '鼠尾草青', desc: '晨雾疗愈' },
+  { id: 'sakura',   name: '柔雾樱粉', desc: '奶雾温柔' },
+];
+
+const PALETTE_BG = {
+  light: {
+    coral: '#F4F1EC',
+    lavender: '#F4F2F8',
+    sage: '#F0F5F3',
+    sakura: '#F8F2F4',
+  },
+  dark: {
+    coral: '#141921',
+    lavender: '#161421',
+    sage: '#111B1A',
+    sakura: '#1B1518',
+  },
+};
+
+function syncSystemChrome() {
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const palette = document.documentElement.getAttribute('data-palette') || 'coral';
+  const bg = PALETTE_BG[theme]?.[palette] || PALETTE_BG[theme].coral;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', bg);
+  try {
+    if (window.DshFile && typeof window.DshFile.setBars === 'function') {
+      window.DshFile.setBars(bg);
+    }
+  } catch {}
+  window.dispatchEvent(new CustomEvent('tv-theme-change', { detail: { theme, palette } }));
+}
+
 export function applyTheme(theme, persist = true) {
   const resolved = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', resolved);
@@ -105,13 +141,18 @@ export function applyTheme(theme, persist = true) {
     try { localStorage.setItem('tv.theme', resolved); } catch {}
   }
   syncThemeIcon(resolved);
-  const bg = resolved === 'dark' ? '#141921' : '#F4F1EC';
-  try {
-    if (window.DshFile && typeof window.DshFile.setBars === 'function') {
-      window.DshFile.setBars(bg);
-    }
-  } catch {}
-  window.dispatchEvent(new CustomEvent('tv-theme-change', { detail: { theme: resolved } }));
+  syncSystemChrome();
+}
+
+export function applyPalette(palette, persist = true) {
+  const resolved = ['coral', 'lavender', 'sage', 'sakura'].includes(palette) ? palette : 'coral';
+  document.documentElement.setAttribute('data-palette', resolved);
+  invalidateCssVarCache();
+  settings.palettePref = resolved;
+  if (persist) {
+    try { localStorage.setItem('tv.palette', resolved); } catch {}
+  }
+  syncSystemChrome();
 }
 
 let greetingIdx = Math.floor(Math.random() * GREETINGS.length);
@@ -133,7 +174,7 @@ function syncViewChrome(view, sub = null) {
   let [title, subTitle] = VIEW_TITLES[view] || VIEW_TITLES.record;
   if (view === 'history' && sub === 'selfcheck') {
     title = '每周自评';
-    subTitle = '状态觉察 · 百字周记 · 本地备份';
+    subTitle = '';
   }
   const tEl = $('page-title');
   const sEl = $('page-sub');
@@ -169,6 +210,8 @@ export function runAcousticAnalysis(pcm, sampleRate, mode = 'free', floorF0 = nu
 
 function bindGlobalChrome() {
   const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  const currentPalette = document.documentElement.getAttribute('data-palette') || 'coral';
+  applyPalette(currentPalette, false);
   applyTheme(currentTheme, false);
 
   const themeBtn = $('theme-btn');

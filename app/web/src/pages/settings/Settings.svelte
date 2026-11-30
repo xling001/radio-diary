@@ -1,14 +1,14 @@
 <script>
   import { onMount } from 'svelte';
   import { ALGO_VERSION } from '../../core/index.js';
-  import { BASELINE_STEPS, applyTheme } from '../../main.js';
+  import { BASELINE_STEPS, PALETTE_LIST, applyPalette } from '../../main.js';
   import { settings } from '../../state/settings.svelte.js';
   import { ui } from '../../state/ui.svelte.js';
   import { TakeStore } from '../../store/takes.js';
   import { confirmDlg } from '../../ui/dialog.js';
 
   const DUR_STEPS = [60, 120, 180, 300];
-  const APP_VERSION = '2.1.7';
+  const APP_VERSION = '2.2.0';
   const VIEW_NAMES = {
     record: '练习',
     analysis: '分析',
@@ -109,8 +109,9 @@
     showMsg(`单次最长录音设为 ${sec} 秒`);
   }
 
-  function pickTheme(mode) {
-    applyTheme(mode, true);
+  function pickPalette(p) {
+    applyPalette(p.id, true);
+    showMsg(`已切换为「${p.name}」`);
   }
 
   async function handleClearHistory() {
@@ -135,9 +136,9 @@
     </button>
   </div>
 
-  <!-- 发声偏好 -->
+  <!-- 录制设置 -->
   <section class="summary-sheet set-card">
-    <h2 class="summary-sheet-title">发声与录制设置</h2>
+    <h2 class="summary-sheet-title">录制设置</h2>
 
     <div class="set-block">
       <div class="set-block-head">
@@ -161,24 +162,6 @@
       </div>
     </div>
 
-    <div class="set-row">
-      <div>
-        <div class="set-lbl">录完后自动跳转分析页</div>
-        <div class="set-desc">关闭后录完会留在当前练习页，适合连续多条跟练</div>
-      </div>
-      <label class="switch">
-        <input
-          type="checkbox"
-          role="switch"
-          aria-checked={settings.autoJump}
-          aria-label="录完后自动跳转分析页"
-          checked={settings.autoJump}
-          onchange={() => settings.toggleAutoJump()}
-        />
-        <span class="switch-slider"></span>
-      </label>
-    </div>
-
     <div class="set-block">
       <div class="set-block-head">
         <div class="set-lbl">单次最长录音时长</div>
@@ -200,46 +183,23 @@
         <div class="set-desc">5 分钟档适合清唱整首歌，单条无损音频约占 25～30 MB 本地空间。</div>
       {/if}
     </div>
-  </section>
 
-  <!-- 外观与设备 -->
-  <section class="summary-sheet set-card">
-    <h2 class="summary-sheet-title">外观与麦克风</h2>
-
-    <div class="set-block">
-      <div class="set-lbl">界面外观</div>
-      <div class="chip-grid-2" role="group" aria-label="界面外观">
-        <button
-          type="button"
-          aria-pressed={settings.themePref !== 'dark'}
-          class="opt-chip theme-opt {settings.themePref !== 'dark' ? 'active' : ''}"
-          onclick={() => pickTheme('light')}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <line x1="12" y1="2" x2="12" y2="4"></line>
-            <line x1="12" y1="20" x2="12" y2="22"></line>
-            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
-            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
-            <line x1="2" y1="12" x2="4" y2="12"></line>
-            <line x1="20" y1="12" x2="22" y2="12"></line>
-            <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
-            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
-          </svg>
-          <span>浅色模式</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={settings.themePref === 'dark'}
-          class="opt-chip theme-opt {settings.themePref === 'dark' ? 'active' : ''}"
-          onclick={() => pickTheme('dark')}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <span>深色模式</span>
-        </button>
+    <div class="set-row">
+      <div>
+        <div class="set-lbl">录完后自动跳转分析页</div>
+        <div class="set-desc">关闭后录完会留在当前练习页，适合连续多条跟练</div>
       </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={settings.autoJump}
+        aria-label="录完后自动跳转分析页"
+        class="inline-switch {settings.autoJump ? 'is-on' : 'is-off'}"
+        onclick={() => settings.toggleAutoJump()}
+      >
+        <span class="isw-state">{settings.autoJump ? '开' : '关'}</span>
+        <span class="isw-knob"></span>
+      </button>
     </div>
 
     <div class="set-row">
@@ -253,9 +213,31 @@
     </div>
   </section>
 
-  <!-- 版本与手动检查更新（绝不自动联网） -->
+  <!-- 主题配色 -->
   <section class="summary-sheet set-card">
-    <h2 class="summary-sheet-title">版本与更新</h2>
+    <h2 class="summary-sheet-title">主题配色</h2>
+
+    <div class="palette-grid" role="group" aria-label="主题配色">
+      {#each PALETTE_LIST as p (p.id)}
+        <button
+          type="button"
+          aria-pressed={settings.palettePref === p.id}
+          class="palette-chip {settings.palettePref === p.id ? 'active' : ''}"
+          onclick={() => pickPalette(p)}
+        >
+          <span class="swatch-dot sw-{p.id}" aria-hidden="true"></span>
+          <span class="palette-meta">
+            <strong class="palette-name">{p.name}</strong>
+            <span class="palette-desc">{p.desc}</span>
+          </span>
+        </button>
+      {/each}
+    </div>
+  </section>
+
+  <!-- 版本更新与手动检查（绝不自动联网） -->
+  <section class="summary-sheet set-card">
+    <h2 class="summary-sheet-title">版本更新</h2>
     <div class="set-row">
       <div>
         <div class="set-lbl tnum">当前版本 v{APP_VERSION}</div>
@@ -390,22 +372,69 @@
   }
   .set-badge {
     font-size: var(--fs-13);
-    color: var(--crayon-mint-ink);
-    background: var(--crayon-mint-soft);
+    color: var(--accent-ink);
+    background: var(--accent-soft);
     padding: 2px 9px;
     border-radius: 999px;
     white-space: nowrap;
+  }
+
+  .inline-switch {
+    position: relative;
+    appearance: none;
+    width: 48px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    background: var(--paper-groove);
+    padding: 0 7px;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  }
+  .inline-switch:active {
+    transform: scale(0.95);
+  }
+  .inline-switch.is-on {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+  }
+  .isw-state {
+    font-size: var(--fs-11);
+    font-weight: 700;
+    line-height: 1;
+    width: 100%;
+    transition: color 0.18s ease;
+  }
+  .inline-switch.is-on .isw-state {
+    color: var(--accent-on);
+    text-align: left;
+  }
+  .inline-switch.is-off .isw-state {
+    color: var(--ink-3);
+    text-align: right;
+  }
+  .isw-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .inline-switch.is-on .isw-knob {
+    transform: translateX(22px);
   }
 
   .chip-grid-4 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-  }
-  .chip-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
   }
 
   .opt-chip {
@@ -419,16 +448,78 @@
     cursor: pointer;
     text-align: center;
   }
-  .opt-chip.theme-opt {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
   .opt-chip.active {
-    background: var(--crayon-coral);
-    color: var(--rose-on);
-    border-color: var(--crayon-coral);
+    background: var(--accent-fill);
+    color: var(--accent-on);
+    border-color: var(--accent-fill);
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .palette-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border-soft);
+    background: var(--paper-3);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, transform 0.14s ease;
+  }
+  .palette-chip:active {
+    transform: scale(0.97);
+  }
+  .palette-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .swatch-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--border-soft);
+    flex-shrink: 0;
+  }
+  .swatch-dot.sw-coral {
+    background: var(--sw-coral-fg);
+    box-shadow: inset 0 0 0 3px var(--sw-coral-bg), var(--shadow);
+  }
+  .swatch-dot.sw-lavender {
+    background: var(--sw-lavender-fg);
+    box-shadow: inset 0 0 0 3px var(--sw-lavender-bg), var(--shadow);
+  }
+  .swatch-dot.sw-sage {
+    background: var(--sw-sage-fg);
+    box-shadow: inset 0 0 0 3px var(--sw-sage-bg), var(--shadow);
+  }
+  .swatch-dot.sw-sakura {
+    background: var(--sw-sakura-fg);
+    box-shadow: inset 0 0 0 3px var(--sw-sakura-bg), var(--shadow);
+  }
+  .palette-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .palette-name {
+    font-size: var(--fs-12);
+    font-weight: 700;
+    color: var(--ink-1);
+    line-height: 1.3;
+  }
+  .palette-chip.active .palette-name {
+    color: var(--accent-ink);
+  }
+  .palette-desc {
+    font-size: var(--fs-10);
+    color: var(--ink-3);
+    line-height: 1.3;
   }
 
   .mini-check-btn {

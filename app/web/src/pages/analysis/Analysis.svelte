@@ -1187,7 +1187,7 @@
   .meta-title-btn:hover .meta-edit-ico,
   .meta-title-btn:focus-visible .meta-edit-ico {
     opacity: 1;
-    color: var(--crayon-coral-ink);
+    color: var(--accent-ink);
   }
   .meta-title {
     font-size: var(--fs-14);
@@ -1219,7 +1219,7 @@
     outline: none;
   }
   .meta-rename-input:focus {
-    border-color: var(--crayon-coral);
+    border-color: var(--accent);
   }
 
   .meta-btns {
@@ -1260,7 +1260,7 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--crayon-coral);
+    background: var(--accent);
     border: 2px solid var(--paper-card);
     box-shadow: var(--shadow);
     cursor: pointer;
@@ -1269,7 +1269,7 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--crayon-coral);
+    background: var(--accent);
     border: 2px solid var(--paper-card);
     box-shadow: var(--shadow);
     cursor: pointer;
@@ -1312,9 +1312,9 @@
     border-color: var(--crayon-amber);
   }
   .mini-pill.pill-save {
-    background: var(--crayon-coral-soft);
-    color: var(--crayon-coral-ink);
-    border-color: var(--crayon-coral);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
 
   /* 体感印章展示卡（自然微浮凸手帐印泥章质感） */
@@ -1334,7 +1334,12 @@
     color: var(--ink-1);
     cursor: pointer;
     box-shadow: inset 0 1px 0 var(--seal-highlight), var(--seal-shadow);
-    transition: transform 0.12s ease, box-shadow 0.16s ease;
+    animation: sealDrop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+  }
+  @keyframes sealDrop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
   }
   .stamp-seal-card:hover {
     transform: translateY(-1px);

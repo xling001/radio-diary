@@ -15,10 +15,12 @@
     {#if icon}
       {icon}
     {:else}
-      <svg class="empty-emblem" width="52" height="52" viewBox="0 0 56 56" fill="none">
-        <circle cx="28" cy="28" r="24" fill="var(--crayon-coral-soft)" />
-        <circle cx="33" cy="24" r="14" fill="var(--crayon-mint-soft)" />
-        <path d="M14 29c3 0 4.2-8 6.8-8s3.8 14 6.8 14 4.2-16 7.2-16 3.6 10 7.2 10" stroke="var(--crayon-coral)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <svg class="empty-emblem" width="60" height="60" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="26" fill="var(--accent-soft)" />
+        <circle cx="40" cy="24" r="14" fill="var(--crayon-mint-soft)" />
+        <rect x="20" y="18" width="24" height="28" rx="5" stroke="var(--accent)" stroke-width="1.8" opacity="0.5" />
+        <path d="M16 33c3.2 0 4.6-8.5 7.4-8.5s4 15 7.4 15 4.6-16 7.8-16 3.8 9.5 7.4 9.5" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M47 16v5M44.5 18.5h5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
       </svg>
     {/if}
   </div>
@@ -50,7 +52,11 @@
   .empty-icon {
     font-size: 32px;
     margin-bottom: 12px;
-    filter: drop-shadow(0 2px 4px rgba(138, 91, 99, 0.15));
+    animation: emptyFloat 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes emptyFloat {
+    from { opacity: 0; transform: translateY(6px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .empty-title {
@@ -75,8 +81,8 @@
     min-height: 44px;
     padding: 0 20px;
     border-radius: 999px;
-    background: var(--rose-soft);
-    color: var(--rose-deep);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
     box-shadow: var(--shadow);
     font-size: var(--fs-13, 13px);
     font-weight: 600;
@@ -84,7 +90,7 @@
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.2s ease;
   }
   .empty-action-btn:active {
     transform: scale(0.96);

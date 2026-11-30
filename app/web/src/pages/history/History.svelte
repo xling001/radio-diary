@@ -625,12 +625,12 @@
     line-height: 1;
     pointer-events: none;
   }
-  .stat-entry.is-pending .stat-bow { color: var(--crayon-coral); }
+  .stat-entry.is-pending .stat-bow { color: var(--accent); }
   .stat-entry.is-done .stat-bow { color: var(--crayon-mint-ink); }
   .stat-entry.is-pending {
-    background: linear-gradient(160deg, var(--paper-card) 0%, var(--crayon-coral-soft) 100%);
+    background: linear-gradient(160deg, var(--paper-card) 0%, var(--accent-soft) 100%);
     border-color: var(--border-soft);
-    border-top: 2px solid var(--crayon-coral);
+    border-top: 2px solid var(--accent);
   }
   .stat-entry.is-done {
     background: linear-gradient(160deg, var(--paper-card) 0%, var(--crayon-mint-soft) 100%);
@@ -659,7 +659,7 @@
     flex-shrink: 0;
   }
   .stat-entry.is-pending .stat-entry-dot {
-    background: var(--crayon-coral);
+    background: var(--accent);
   }
   .stat-entry.is-done .stat-entry-dot {
     background: var(--crayon-mint);
@@ -681,10 +681,10 @@
     box-shadow: inset 0 1px 0 var(--sheet-highlight), var(--shadow);
   }
   .empty-self-entry.is-pending {
-    background: linear-gradient(160deg, var(--paper-card) 0%, var(--crayon-coral-soft) 100%);
-    color: var(--crayon-coral-ink);
+    background: linear-gradient(160deg, var(--paper-card) 0%, var(--accent-soft) 100%);
+    color: var(--accent-ink);
     border-color: var(--border-soft);
-    border-top: 2px solid var(--crayon-coral);
+    border-top: 2px solid var(--accent);
   }
   .empty-self-entry.is-done {
     background: var(--crayon-mint-soft);
@@ -1047,8 +1047,18 @@
     color: var(--ink-3);
     cursor: pointer;
     padding: 4px;
+    transition: color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fav-btn:active {
+    transform: scale(0.86);
   }
   .fav-btn.is-fav {
     color: var(--crayon-amber);
+    animation: starPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes starPop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.24); }
+    100% { transform: scale(1); }
   }
 </style>

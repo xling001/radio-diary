@@ -9,12 +9,14 @@ const AUTO_JUMP_KEY = 'tv.autoJump';
 const MAX_DUR_KEY = 'tv.maxDur';
 const FLOOR_HZ_KEY = 'tv.floorHz';
 const THEME_KEY = 'tv.theme';
+const PALETTE_KEY = 'tv.palette';
 
 class SettingsState {
   autoJump = $state(true);
   maxRecSecs = $state(120);
   floorTargetHz = $state(160);
   themePref = $state('system');
+  palettePref = $state('coral');
   takeCount = $state(0);
   takeBytes = $state(0);
   micOk = $state(true);
@@ -39,6 +41,9 @@ class SettingsState {
 
       const tp = localStorage.getItem(THEME_KEY) || 'system';
       this.themePref = ['system', 'dark', 'light'].includes(tp) ? tp : 'system';
+
+      const pal = localStorage.getItem(PALETTE_KEY) || 'coral';
+      this.palettePref = ['coral', 'lavender', 'sage', 'sakura'].includes(pal) ? pal : 'coral';
     } catch (e) {
       console.warn('Failed to load settings', e);
     }

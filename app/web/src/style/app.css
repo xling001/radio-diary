@@ -61,6 +61,25 @@ body {
   min-width: 0;
 }
 
+.topbar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand-wave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+body.rec-on .brand-wave {
+  transform: scale(1.08);
+}
+
 #page-title {
   margin: 0;
   font-family: var(--font-title);
@@ -130,17 +149,13 @@ body {
 .greeting-bar[hidden] {
   display: none;
 }
-.greeting-emblem {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--crayon-coral-soft);
-  color: var(--crayon-coral-ink);
+.greeting-accent-bar {
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.72;
   flex-shrink: 0;
-  animation: gentleBreathe 4s ease-in-out infinite;
 }
 .greeting-kaomoji {
   font-size: inherit;
@@ -169,8 +184,8 @@ body {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
-  .greeting-emblem,
   .view,
   .mic-ring-btn.is-live {
     animation: none !important;
@@ -261,6 +276,7 @@ body.rec-on .nav {
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav button.active {
@@ -270,7 +286,8 @@ body.rec-on .nav {
 }
 
 .nav button.active svg {
-  stroke: var(--crayon-coral);
+  stroke: var(--accent);
+  transform: scale(1.06);
 }
 
 .nav button:active {
@@ -440,8 +457,8 @@ body.rec-on .nav {
   transition: transform 0.2s ease;
 }
 .switch input:checked + .switch-slider {
-  background: var(--crayon-mint);
-  border-color: var(--crayon-mint);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
 }
 .switch input:checked + .switch-slider::before {
   transform: translateX(20px);
