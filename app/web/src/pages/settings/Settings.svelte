@@ -8,7 +8,7 @@
   import { confirmDlg } from '../../ui/dialog.js';
 
   const DUR_STEPS = [60, 120, 180, 300];
-  const APP_VERSION = '2.2.1';
+  const APP_VERSION = '2.2.2';
   const VIEW_NAMES = {
     record: '练习',
     analysis: '分析',

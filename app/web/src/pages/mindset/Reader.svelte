@@ -425,7 +425,7 @@
     border: none;
     border-radius: 999px;
     background: var(--crayon-sky-solid, var(--crayon-sky));
-    color: var(--rose-on);
+    color: var(--on-solid);
     font-size: var(--fs-12);
     font-weight: 600;
     padding: 9px 14px;
@@ -441,7 +441,7 @@
     min-height: 48px;
     border: none;
     border-radius: 999px;
-    background: var(--crayon-coral-solid, var(--crayon-coral));
+    background: var(--btn-primary-bg);
     color: var(--rose-on);
     font-size: var(--fs-14);
     font-weight: 700;

@@ -17,6 +17,7 @@
     {:else}
       <svg class="empty-emblem" width="60" height="60" viewBox="0 0 64 64" fill="none">
         <circle cx="32" cy="32" r="26" fill="var(--accent-soft)" />
+        <circle cx="40" cy="24" r="14" fill="var(--crayon-mint-soft)" />
         <rect x="20" y="18" width="24" height="28" rx="5" stroke="var(--accent)" stroke-width="1.8" opacity="0.5" />
         <path d="M16 33c3.2 0 4.6-8.5 7.4-8.5s4 15 7.4 15 4.6-16 7.8-16 3.8 9.5 7.4 9.5" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M47 16v5M44.5 18.5h5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
@@ -85,7 +86,7 @@
     box-shadow: var(--shadow);
     font-size: var(--fs-13, 13px);
     font-weight: 600;
-    border: 1px solid var(--accent);
+    border: none;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;

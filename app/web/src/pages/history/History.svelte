@@ -681,10 +681,10 @@
     box-shadow: inset 0 1px 0 var(--sheet-highlight), var(--shadow);
   }
   .empty-self-entry.is-pending {
-    background: var(--accent-soft);
+    background: linear-gradient(160deg, var(--paper-card) 0%, var(--accent-soft) 100%);
     color: var(--accent-ink);
-    border-color: var(--accent);
-    box-shadow: var(--shadow);
+    border-color: var(--border-soft);
+    border-top: 2px solid var(--accent);
   }
   .empty-self-entry.is-done {
     background: var(--crayon-mint-soft);

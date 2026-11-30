@@ -601,7 +601,7 @@
     min-height: 44px;
     border: none;
     border-radius: 999px;
-    background: var(--crayon-coral-solid);
+    background: var(--btn-primary-bg);
     color: var(--rose-on);
     font-size: var(--fs-14);
     font-weight: 600;
