@@ -1,7 +1,7 @@
 {
   "name": "电波日记 MtF 版",
   "short_name": "电波日记",
-  "description": "面向跨性别女性的纯本地嗓音练习手账（离线声学分析 · 零隐私上传）",
+  "description": "面向跨性别女性的纯本地嗓音练习手帐（离线声学分析 · 零隐私上传）",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

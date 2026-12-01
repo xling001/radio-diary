@@ -511,7 +511,7 @@ if (!fs.existsSync(coreIndexPath)) {
   }
 }
 
-// 27. 静态检查：视觉 Token 与水彩手账设计规范门禁 (docs/48 §4)
+// 27. 静态检查：视觉 Token 与水彩手帐设计规范门禁 (docs/48 §4)
 {
   const webSrc = path.join(root, 'app/web/src');
   function walkSvelte(dir) {

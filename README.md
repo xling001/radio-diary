@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey.svg" alt="License: MIT" /></a>
-  <a href="https://github.com/xling001/radio-diary/releases/tag/v2.2.2"><img src="https://img.shields.io/badge/Release-v2.2.2-5BCEFA.svg" alt="Release v2.2.2" /></a>
+  <a href="https://github.com/xling001/radio-diary/releases/latest"><img src="https://img.shields.io/badge/Release-v2.2.2-5BCEFA.svg" alt="Release v2.2.2" /></a>
   <a href="https://xling001.github.io/radio-diary/"><img src="https://img.shields.io/badge/Web%20PWA-iOS%20%26%20Desktop-7BC2BC.svg" alt="Web PWA Online" /></a>
   <img src="https://img.shields.io/badge/Focus-MtF%20%2F%20Transfemme-F5A9B8.svg" alt="MtF Focused" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-7BB4D8.svg" alt="100% Offline" />
@@ -14,25 +14,31 @@
 
 # 电波日记 MtF 版 (Radio Diary · MtF Edition)
 
-> **面向跨性别女性（MtF）的纯本地嗓音练习手帐 · v2.2.2**  
-> 零联网上传 · 去病理化表达 · 离线声学反馈 + 练习手帐 + 外部 AI 导出联动  
->
-> 🌐 **在线网页版（iOS Safari / 桌面端免安装即用）**：👉 **[https://xling001.github.io/radio-diary/](https://xling001.github.io/radio-diary/)**（同样纯本地浏览器计算，iOS Safari 可「添加到主屏幕」作为桌面 App 使用）  
-> 🆕 **v2.2.2 最新更新**：完整还原浅色模式柔雾粉蜡笔原色与轻拟物细节，并将深色模式主按钮与选中控件升级为「柔亮粉蜡笔底 + 暖深炭字」高对比配色（对比度 6.70–8.27，兼具粉蜡笔柔感与 WCAG AA 清晰度），保留暖炭夜纸与精简主题卡及陪伴句（完整记录见 [CHANGELOG.md](CHANGELOG.md)）。
+> **面向跨性别女性（MtF）的纯本地嗓音练习手帐**  
+> 零联网上传 · 去病理化表达 · 离线声学反馈 · 水彩练习手帐 · 外部 AI 导出联动
 
 ---
 
-## 🌸 定位与适用人群说明
+## 🔗 快速入口
 
-**电波日记 MtF 版**（前身为「清籁手帐 1.x」）是一款完全在设备本地离线运行的嗓音练习记录与声学辅助工具，核心设计目标如下：
+| 入口 | 说明 | 链接 |
+| :--- | :--- | :--- |
+| 🌐 **在线网页版（PWA）** | **免安装即用**，适合 iOS Safari（「添加到主屏幕」可离线使用）与桌面浏览器，纯本地计算 | 👉 [打开在线网页版](https://xling001.github.io/radio-diary/) |
+| ⚡ **Android 安装包（国内高速分流）** | **蓝奏云免登录直下**，国内网络推荐（提取密码：`1cvt`） | 👉 [蓝奏云高速下载](https://wwbhg.lanzouv.com/b0o0ji4bc) |
+| 📦 **Android 安装包（GitHub 官方）** | 官方正式版 APK（当前 `v2.2.2`）与全版本历史更新日志 | 👉 [GitHub Releases](https://github.com/xling001/radio-diary/releases/latest) |
+| 📖 **配套知识库（在线交互阅读）** | 普通话嗓音训练解剖、现代声学双支柱与实验语音学常模手册 | 👉 [国内加速站](https://mandarin-tone-formant.pages.dev/) · [GitHub Pages](https://xling001.github.io/transvoice-mandarin-handbook/) |
+| 📚 **配套知识库（开源仓库）** | 完整知识库 Markdown 原文、版本演进与社区反馈 | 👉 [transvoice-mandarin-handbook](https://github.com/xling001/transvoice-mandarin-handbook) |
 
-- **主要面向跨性别女性（MtF / Transfeminine）使用**：软件内的声学参考带（例如安全托底线 150–165 Hz、女声参考区 > 175 Hz、前高元音共鸣 $\Delta F$ 等）、去病理化状态提示文案、内置普通话分场景素材库以及指南内容，均以服务跨性别女性的嗓音练习为目标。
-- **对跨性别男性、非二元群体与人声探索者的参考说明**：如果你有声音男性化需求（例如 **跨性别男性 / FtM** 朋友关注音域下探、声道拉长与共鸣下沉），或是有中性声线与多元表达需求的 **非二元（Non-binary）群体** 与声学探索者，都非常欢迎自由参考与复用本项目的开源声学 DSP 算法实现（YIN 基频追踪、LPC 共振峰与 $\Delta F$、$H_1-H_2$ 音重、Jitter / Shimmer / HNR / CPP、咝音重心等）；但本软件本身的界面目标线、常模档位、练习素材与文案内容仍以服务跨性别女性群体为主要目标。
+<sub>完整版本演进记录请查阅 [CHANGELOG.md](CHANGELOG.md)。</sub>
 
-> 📚 **关于理论知识库（已独立开源）**  
-> 与本应用配套的普通话跨性别女性嗓音训练体系、解剖生理学与声学常模已作为一个独立开源项目维护和发布：  
-> 👉 **[xling001/transvoice-mandarin-handbook（跨性别女性嗓音训练解剖与声学常模知识库 · 普通话版）](https://github.com/xling001/transvoice-mandarin-handbook)**  
-> （在线网页阅读：**[xling001.github.io/transvoice-mandarin-handbook](https://xling001.github.io/transvoice-mandarin-handbook/#/preamble)** ；应用内「指南」首章也提供了直达入口卡片。）
+---
+
+## 🌸 这是什么？适合谁？
+
+**电波日记 MtF 版**是一款完全在设备本地离线运行的嗓音练习记录与声学辅助工具，帮助你用温和、直观、无焦虑的方式观察并记录自己的发声变化。
+
+- **主要面向跨性别女性（MtF / Transfeminine）**：内置声学参考带（可调安全托底线 150–165 Hz、女声参考区 > 175 Hz、前高元音共鸣 $\Delta F$ 等）、去病理化提示文案、分场景普通话素材库及实践指南，均以服务跨性别女性的日常练习为设计目标。
+- **欢迎跨性别男性、非二元群体与人声探索者复用算法**：如果你有声音男性化需求（如 **跨性别男性 / FtM** 关注音域下探与共鸣下沉），或是有中性与多元声线探索需求的 **非二元（Non-binary）群体** 与开发者，非常欢迎自由参考与复用本项目的开源离线 DSP 声学引擎（YIN 基频追踪、LPC 共振峰与 $\Delta F$、$H_1-H_2$ 音重、Jitter / Shimmer / HNR / CPP、咝音重心等）。
 
 ---
 
@@ -74,38 +80,41 @@
 ## ✨ 核心特性
 
 ### 1. 三种练习模式 + 自由照镜 + 音频导入
-- **自由说**：自然聊天、唱歌或朗读任意文本，支持自定义记录标题（如《歌名》）与最长 5 分钟录制，实时观察音高曲线、专属安全托底线（可在 150–165 Hz 间调节）与发声轻重/明暗提示。
-- **读素材**：搭配内置分场景练习句库与自定义素材，支持逐句跟练与无注释瀑布流连读双模式（含两档柔和自动滚动）。
-- **做测试**：针对持续元音（如 `/i/`、`/u/`）与清擦音 `/s/` 的基准测量，观察前腔共鸣间距 $\Delta F$ 与发音状态。
-- **自由照镜模式**：关闭「记入手帐」开关即可随时只看曲线与即时反馈，不占手帐空间。
-- **本地音频导入**：支持导入手机或电脑中的常见录音文件，复用同一套离线声学分析流水线生成报告。
+- **自由说**：自然聊天、清唱或朗读任意文本，支持最长 5 分钟录制与原地改名，实时观察音高曲线、可调安全托底线（150–165 Hz）与发声轻重/明暗提示。
+- **读素材**：内置 8 大分类普通话素材库并支持自建导入，提供「逐句跟练」与无注释「瀑布流连读」（支持两档柔和自动滚动）双模式。
+- **做测试**：针对持续元音（`/i/`、`/u/`）与清擦音 `/s/` 的基准测量，观察前腔共鸣间距 $\Delta F$ 与发音状态。
+- **自由照镜 & 本地导入**：关闭「记入手帐」即可随时照镜练习不占空间；亦支持导入设备中的已有录音复用离线分析。
 
 ### 2. 纯本地离线声学引擎 (`ALGO_VERSION 0.5.0` / `KB_VERSION 1.3.0`)
-通过 `app/web/src/core/index.js` 只读门面统一暴露，在 Web Worker (`analysis-worker.js`) 中异步执行：
-- **音高与安全托底**：YIN 基频追踪、异常跳变剔除、语调跨度（$P_{10}$–$P_{90}$ 半音跨度 `ST`）与跌破安全托底线比例。
-- **音重与声门闭合 (Vocal Weight)**：$H_1-H_2$ 修正开商差值、斜率指标与基频减半（Halving）检出，辅助区分过紧压喉与柔和轻盈振动。
-- **前腔共鸣与明亮度 (Resonance)**：LPC 线性预测共振峰与 $\Delta F$ 计算、清擦音 `/s/` 频谱重心分析，并包含对挤压代偿的防御联动提示。
+全部计算在本地 Web Worker 中异步执行，音频绝不离开设备：
+- **音高与安全托底**：YIN 基频追踪、异常跳变剔除、语调跨度（$P_{10}$–$P_{90}$ 半音跨度 `ST`）与跌破托底线比例。
+- **音重与声门闭合 (Vocal Weight)**：$H_1-H_2$ 修正开商差值、斜率指标与基频减半（Halving）检出，帮助区分挤压压喉与轻盈振动。
+- **前腔共鸣与明亮度 (Resonance)**：LPC 线性预测共振峰与 $\Delta F$ 计算、清擦音 `/s/` 频谱重心分析及代偿联动提示。
 - **气流与稳定度**：Jitter、Shimmer、HNR 谐噪比与 CPP 倒谱峰突出度。
 
-### 3. 零联网隐私保护与外部 AI 导出衔接
-- **音频不出设备**：所有信号处理、IndexedDB / LocalStorage 持久化均在本地完成，**零云端 API、零埋点**。
-- **水彩手帐与外部 AI 联动**：每次练习可盖下心情与体感印鉴、回看长线趋势，并一键导出结构化 Markdown / JSON 报告交由你信任的外部 AI 进行复盘。
+### 3. 四套日夜水彩手帐主题 & 外部 AI 联动
+- **柔雾粉蜡笔美学**：内置「珊瑚燕麦 / 鸢尾丁香 / 鼠尾草青 / 柔雾樱粉」四套日夜联动主题，支持无障碍高对比度与减弱动效。
+- **零联网隐私与可控导出**：零云端 API、零埋点；支持盖下心情体感印章、记录每周主观自评、本地 `.json` 备份恢复，以及一键生成结构化 Markdown 报告交由你信任的外部 AI 辅助复盘（默认不附带个人周记原文，按需勾选）。
 
 ---
 
-## 📦 下载与使用
+## 📦 使用方式
 
-- **Android 用户（推荐国内分流）**：可直接在 **[蓝奏云高速分流网盘](https://wwbhg.lanzouv.com/b0o0ji4bc)**（提取密码：`1cvt`）免登录极速下载安装包；亦可在 **[GitHub Releases (v2.2.2)](https://github.com/xling001/radio-diary/releases)** 页面下载（包名保留 `com.transvoice.voice`，支持从旧版「清籁手帐」平滑覆盖升级并保留本地数据）。
-- **iOS / 桌面端与试用体验**：无需安装，直接用 Safari / Chrome / Edge 打开在线网页版 👉 **[https://xling001.github.io/radio-diary/](https://xling001.github.io/radio-diary/)**，所有录音和计算同样只在本地浏览器运行；iOS 用户点浏览器底部分享键「添加到主屏幕」即可获得接近原生离线应用的体验。
-- **自编译开发者**：参见下方目录与本地构建步骤。
+- **Android 客户端**：从顶部表格选择 **蓝奏云国内高速分流** 或 **GitHub Releases** 下载最新 `radio-diary-v2.2.2.apk` 直接安装；后续版本保留包名 `com.transvoice.voice`，可直接覆盖升级并完整保留本地手帐数据。
+- **iOS / 桌面端（免安装）**：用 Safari / Chrome / Edge 打开 [在线网页版](https://xling001.github.io/radio-diary/)；iOS Safari 点底部分享键选择 **「添加到主屏幕」** 后支持断网离线冷启动，体验接近原生应用。
 
 ---
 
-## 📁 目录结构
+## 🛠️ 开发者与本地构建
+
+<details>
+<summary>点击展开：目录结构、环境要求、自动化测试与 Android APK 打包步骤</summary>
+
+### 目录结构
 
 ```text
 radio-diary/
-├── assets/                      # 仓库展示图 (Social Preview Banner) 与实机界面截图
+├── assets/                      # 仓库展示横幅与实机界面截图
 ├── app/
 │   ├── android/                 # 免 Gradle 原生 Android WebView 宿主外壳（包名 com.transvoice.voice）
 │   │   ├── AndroidManifest.xml
@@ -123,17 +132,13 @@ radio-diary/
 │   │       ├── metrics/         # 声学常模 (kbNorms.js)、门控汇总与分段统计
 │   │       ├── pages/           # 练习、分析、手帐、素材库、指南、设置页面
 │   │       ├── state/ & store/  # Svelte 5 状态与本地持久化存储
-│   │       ├── style/           # 设计 Token 与水彩手帐主题样式
+│   │       ├── style/           # 设计 Token 与四套日夜水彩手帐主题样式
 │   │       └── ui/              # 基础 UI 组件与弹窗
 │   └── scripts/                 # 自动化校验、合成音单测与 Android APK 构建脚本
 ├── CHANGELOG.md
 ├── LICENSE
 └── LICENSE-THIRD-PARTY.md
 ```
-
----
-
-## 🚀 本地开发、校验与打包
 
 ### 环境要求
 - **Node.js**（建议 v20+，含 `npm`）
@@ -174,6 +179,8 @@ node .\app\scripts\test-audit-round.mjs
 .\app\scripts\build-apk.ps1
 # 输出位于：app\build\radio-diary-v2.2.2.apk
 ```
+
+</details>
 
 ---
 
